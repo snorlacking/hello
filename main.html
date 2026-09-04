@@ -1,1 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Andy — Start</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
 
+  <canvas id="bg-canvas"></canvas>
+  <div class="scanlines"></div>
+  <div class="vignette"></div>
+
+  <div id="app">
+
+    <!-- ── MAIN MENU ── -->
+    <div class="screen active" id="screen-main">
+      <h1 class="game-title">Andy</h1>
+      <p class="game-subtitle">Personal Terminal v1.0</p>
+      <ul class="menu" id="main-menu">
+        <li class="menu-item selected" data-screen="projects">Projects</li>
+        <li class="menu-item" data-screen="experience">Experience</li>
+        <li class="menu-item" data-screen="blog">Blog</li>
+        <li class="menu-item" data-screen="about">About Me</li>
+        <li class="menu-item" data-screen="resume">Resume</li>
+      </ul>
+      <p class="press-start">Press Enter to Select</p>
+    </div>
+
+    <!-- ── PROJECTS ── -->
+    <div class="screen" id="screen-projects">
+      <div class="screen-header">
+        <button class="back-btn" data-back>← Back</button>
+        <h2 class="screen-title">Projects</h2>
+      </div>
+      <div class="panel">
+        <ul class="project-list" id="project-list"></ul>
+      </div>
+    </div>
+
+    <!-- ── EXPERIENCE ── -->
+    <div class="screen" id="screen-experience">
+      <div class="screen-header">
+        <button class="back-btn" data-back>← Back</button>
+        <h2 class="screen-title">Experience</h2>
+      </div>
+      <div class="panel">
+        <ul class="experience-list" id="experience-list"></ul>
+      </div>
+    </div>
+
+    <!-- ── BLOG ── -->
+    <div class="screen" id="screen-blog">
+      <div class="screen-header">
+        <button class="back-btn" data-back>← Back</button>
+        <h2 class="screen-title">Blog</h2>
+      </div>
+      <div class="panel panel--centered">
+        <div class="in-progress">
+          <div class="in-progress-icon">◌</div>
+          <h3 class="in-progress-title">In Progress</h3>
+          <p class="in-progress-text">Blog posts are on the way. Check back soon.</p>
+          <div class="in-progress-bar"><div class="in-progress-bar-fill"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── RESUME ── -->
+    <div class="screen screen--resume" id="screen-resume">
+      <div class="screen-header">
+        <button class="back-btn" data-back>← Back</button>
+        <h2 class="screen-title">Resume</h2>
+        <a class="resume-download" href="assets/Zhang_Andy_Resume.pdf" download>Download PDF</a>
+      </div>
+      <div class="panel panel--resume">
+        <header class="resume-header">
+          <h3 class="resume-name">Andy Zhang</h3>
+          <p class="resume-contact">
+            <span>669-225-8492</span>
+            <span class="resume-contact-sep">·</span>
+            <a href="mailto:andyzhang@ucsb.edu">andyzhang@ucsb.edu</a>
+            <span class="resume-contact-sep">·</span>
+            <a href="https://linkedin.com/theandyzhang" target="_blank" rel="noopener">linkedin.com/theandyzhang</a>
+          </p>
+        </header>
+
+        <section class="resume-section">
+          <h4 class="resume-section-title">Education</h4>
+          <div class="resume-entry">
+            <div class="resume-entry-header">
+              <span class="resume-entry-org">University of California, Santa Barbara</span>
+              <span class="resume-entry-loc">Santa Barbara, CA</span>
+            </div>
+            <div class="resume-entry-sub">
+              <span class="resume-entry-role">Bachelor of Science in Computer Engineering</span>
+              <span class="resume-entry-date">08/2025 – 06/2029</span>
+            </div>
+            <ul class="resume-bullets">
+              <li>Student Organizations: Gaucho Racing, ACM, IEEE</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="resume-section">
+          <h4 class="resume-section-title">Work Experience</h4>
+
+          <div class="resume-entry">
+            <div class="resume-entry-header">
+              <span class="resume-entry-org">Handshake AI Fellowship</span>
+              <span class="resume-entry-loc">Remote</span>
+            </div>
+            <div class="resume-entry-sub">
+              <span class="resume-entry-role">AI Trainer – Coding Expert &amp; Project Lead</span>
+              <span class="resume-entry-date">03/2026 – Current</span>
+            </div>
+            <ul class="resume-bullets">
+              <li>Served as Project Lead for the review layer, providing technical support, guidance, and issue resolution for a global team of over 200+ reviewers.</li>
+              <li>Leveraged deep technical knowledge of large language models (LLMs) to execute adversarial testing, intentionally generating complex edge cases to fail the model and identify vulnerabilities.</li>
+              <li>Developed and evaluated 100+ domain-specific prompts to assess the performance of large language models.</li>
+            </ul>
+          </div>
+
+          <div class="resume-entry">
+            <div class="resume-entry-header">
+              <span class="resume-entry-org">Rancho Rinconada Pool</span>
+              <span class="resume-entry-loc">Cupertino, CA</span>
+            </div>
+            <div class="resume-entry-sub">
+              <span class="resume-entry-role">Deck Supervisor &amp; Swim Instructor</span>
+              <span class="resume-entry-date">06/2023 – Current</span>
+            </div>
+            <ul class="resume-bullets">
+              <li>Oversee pool deck operations, enforcing safety protocols to maintain a secure environment for all patrons.</li>
+              <li>Evaluate swim instructor performance and provide targeted feedback to ensure the consistent delivery of high-quality lesson plans.</li>
+              <li>Facilitate clear and effective communication between patrons, instructional staff, and upper management to resolve issues and streamline operations.</li>
+              <li>Coached 50+ beginners to pre-competitive swimming proficiency and recognized as 'Employee of the Session' multiple times for exceptional performance.</li>
+            </ul>
+          </div>
+
+          <div class="resume-entry">
+            <div class="resume-entry-header">
+              <span class="resume-entry-org">ApplyAI</span>
+              <span class="resume-entry-loc">Cupertino, CA</span>
+            </div>
+            <div class="resume-entry-sub">
+              <span class="resume-entry-role">Testing Intern</span>
+              <span class="resume-entry-date">06/2024 – 04/2025</span>
+            </div>
+            <ul class="resume-bullets">
+              <li>Conducted rigorous testing on alpha product releases, identifying and filing 10+ technical bug reports.</li>
+              <li>Collaborated cross-functionally with frontend and backend engineering teams to optimize the overall user experience.</li>
+              <li>Proposed actionable technical alternatives to engineering teams to resolve frontend and backend bottlenecks.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="resume-section">
+          <h4 class="resume-section-title">Projects</h4>
+
+          <div class="resume-entry">
+            <div class="resume-entry-header">
+              <span class="resume-entry-org">Wire Harness URCA</span>
+              <span class="resume-entry-loc">Santa Barbara, CA</span>
+            </div>
+            <div class="resume-entry-sub">
+              <span class="resume-entry-role">Altium, RapidHarness</span>
+              <span class="resume-entry-date">10/2025 – 06/2026</span>
+            </div>
+            <ul class="resume-bullets">
+              <li>Conducted undergraduate research on wire harnesses, sponsored by UCSB and guided by Professor Isukapalli.</li>
+              <li>Evaluated optimal wire harness materials and mitigated design pitfalls, culminating in the hands-on manufacturing and testing of custom harnesses.</li>
+            </ul>
+          </div>
+
+          <div class="resume-entry">
+            <div class="resume-entry-header">
+              <span class="resume-entry-org">Corruption Capitalism</span>
+              <span class="resume-entry-loc">Cupertino, CA</span>
+            </div>
+            <div class="resume-entry-sub">
+              <span class="resume-entry-role">C#, Unity, Github, GIMP</span>
+              <span class="resume-entry-date">07/2023 – 07/2023</span>
+            </div>
+            <ul class="resume-bullets">
+              <li>Won 2nd place in the MelonJam 4 game jam, creating a game with the theme “Corruption” in 72hrs.</li>
+              <li>Managed project workflow and delegated tasks efficiently across a two-person development team.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="resume-section">
+          <h4 class="resume-section-title">Leadership</h4>
+          <div class="resume-entry">
+            <div class="resume-entry-header">
+              <span class="resume-entry-org">ITalented</span>
+              <span class="resume-entry-loc">Cupertino, CA</span>
+            </div>
+            <div class="resume-entry-sub">
+              <span class="resume-entry-role">Co-founder of PR Subsection/TA</span>
+              <span class="resume-entry-date">10/2022 – 06/2025</span>
+            </div>
+            <ul class="resume-bullets">
+              <li>Secured $1000+ for the non-profit through applying for grants and communicating with sponsors.</li>
+              <li>Led the proctor subteam and hosted the countdown event for regional Mathcounts competitions.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="resume-section">
+          <h4 class="resume-section-title">Skills</h4>
+          <p class="resume-skills"><strong>Languages:</strong> Python, C#, C++, C, Java, Javascript, Lua, HTML, CSS, React</p>
+          <p class="resume-skills"><strong>Software:</strong> Unity, Roblox Studio, Github, Arduino, Altium, RapidHarness, Vercel, MongoDB, GIMP</p>
+        </section>
+      </div>
+    </div>
+
+    <!-- ── ABOUT ── -->
+    <div class="screen" id="screen-about">
+      <div class="screen-header">
+        <button class="back-btn" data-back>← Back</button>
+        <h2 class="screen-title">About Me</h2>
+      </div>
+      <div class="panel">
+        <div class="about-body">
+          <div class="about-avatar">A</div>
+          <div class="about-text">
+            <p>Hey — I'm <strong>Andy</strong>, a developer who likes building things that feel good to use. This site is my little corner of the internet, styled like the start screen of a game I wish existed.</p>
+            <p>I work across web, tools, and whatever catches my interest. When I'm not coding, you'll find me exploring new tech, playing games, and occasionally writing about what I learn.</p>
+            <div class="stat-grid">
+              <div class="stat">
+                <div class="stat-value">5+</div>
+                <div class="stat-label">Years Coding</div>
+              </div>
+              <div class="stat">
+                <div class="stat-value">12</div>
+                <div class="stat-label">Projects</div>
+              </div>
+              <div class="stat">
+                <div class="stat-value">∞</div>
+                <div class="stat-label">Coffee</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Detail overlay for project/blog items -->
+  <div id="detail-overlay">
+    <div class="detail-card">
+      <button class="detail-close" id="detail-close">Esc ✕</button>
+      <h3 class="detail-title" id="detail-title"></h3>
+      <div class="detail-body" id="detail-body"></div>
+      <a class="detail-link" id="detail-link" href="#" target="_blank" rel="noopener">View →</a>
+    </div>
+  </div>
+
+  <div class="controls-hint">
+  <kbd>↑</kbd><kbd>↓</kbd> Navigate &nbsp;·&nbsp; <kbd>Enter</kbd> Select &nbsp;·&nbsp; <kbd>Esc</kbd> Back
+  </div>
+
+  <script>
+    // ── Data (customize these!) ──
+    const PROJECTS = [
+      {
+        name: 'Corruption Capitalism',
+        desc: 'An action game built for MelonJam 4 — play it in your browser on itch.io.',
+        tags: ['Unity', 'HTML5', 'Action'],
+        detail: 'Corruption Capitalism is an action game made with Unity for MelonJam 4. Play it free in the browser on itch.io.',
+        url: 'https://richarzy.itch.io/corruption-capitalism'
+      },
+    ];
+
+    const EXPERIENCE = [
+      {
+        company: 'Handshake AI Fellowship',
+        role: 'AI Trainer – Coding Expert & Project Lead',
+        location: 'Remote',
+        date: '03/2026 – Current',
+        desc: 'Project Lead for a global review team of 200+; adversarial LLM testing and prompt evaluation.',
+        bullets: [
+          'Served as Project Lead for the review layer, providing technical support, guidance, and issue resolution for a global team of over 200+ reviewers.',
+          'Leveraged deep technical knowledge of large language models (LLMs) to execute adversarial testing, intentionally generating complex edge cases to fail the model and identify vulnerabilities.',
+          'Developed and evaluated 100+ domain-specific prompts to assess the performance of large language models.',
+        ],
+      },
+      {
+        company: 'Rancho Rinconada Pool',
+        role: 'Deck Supervisor & Swim Instructor',
+        location: 'Cupertino, CA',
+        date: '06/2023 – Current',
+        desc: 'Supervise pool operations, coach instructors, and train 50+ swimmers to pre-competitive level.',
+        bullets: [
+          'Oversee pool deck operations, enforcing safety protocols to maintain a secure environment for all patrons.',
+          'Evaluate swim instructor performance and provide targeted feedback to ensure the consistent delivery of high-quality lesson plans.',
+          'Facilitate clear and effective communication between patrons, instructional staff, and upper management to resolve issues and streamline operations.',
+          'Coached 50+ beginners to pre-competitive swimming proficiency and recognized as \'Employee of the Session\' multiple times for exceptional performance.',
+        ],
+      },
+      {
+        company: 'ApplyAI',
+        role: 'Testing Intern',
+        location: 'Cupertino, CA',
+        date: '06/2024 – 04/2025',
+        desc: 'Alpha product testing, cross-functional collaboration, and technical bottleneck resolution.',
+        bullets: [
+          'Conducted rigorous testing on alpha product releases, identifying and filing 10+ technical bug reports.',
+          'Collaborated cross-functionally with frontend and backend engineering teams to optimize the overall user experience.',
+          'Proposed actionable technical alternatives to engineering teams to resolve frontend and backend bottlenecks.',
+        ],
+      },
+    ];
+
+    // ── State ──
+    let currentScreen = 'main';
+    let mainIndex = 0;
+    let listIndex = 0;
+
+    const screens = {
+      main:     document.getElementById('screen-main'),
+      projects:   document.getElementById('screen-projects'),
+      experience: document.getElementById('screen-experience'),
+      blog:       document.getElementById('screen-blog'),
+      about:    document.getElementById('screen-about'),
+      resume:   document.getElementById('screen-resume'),
+    };
+
+    const mainMenuItems = [...document.querySelectorAll('#main-menu .menu-item')];
+    const overlay = document.getElementById('detail-overlay');
+
+    // ── Render lists ──
+    function renderProjects() {
+      const ul = document.getElementById('project-list');
+      ul.innerHTML = PROJECTS.map((p, i) => `
+        <li class="project-item${i === 0 ? ' selected' : ''}" data-index="${i}">
+          <div class="project-name">${p.name}</div>
+          <div class="project-desc">${p.desc}</div>
+          <div class="project-tags">${p.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+        </li>
+      `).join('');
+      ul.querySelectorAll('.project-item').forEach(el => {
+        el.addEventListener('mouseenter', () => {
+          listIndex = +el.dataset.index;
+          updateListSelection('project-list', 'project-item');
+        });
+        el.addEventListener('click', () => {
+          listIndex = +el.dataset.index;
+          updateListSelection('project-list', 'project-item');
+          openDetail(PROJECTS[listIndex]);
+        });
+      });
+    }
+
+    function renderExperience() {
+      const ul = document.getElementById('experience-list');
+      ul.innerHTML = EXPERIENCE.map((job, i) => `
+        <li class="experience-item${i === 0 ? ' selected' : ''}" data-index="${i}">
+          <div class="experience-header">
+            <div class="experience-name">${job.company}</div>
+            <div class="experience-date">${job.date}</div>
+          </div>
+          <div class="experience-role">${job.role}</div>
+          <div class="experience-meta">${job.location}</div>
+          <div class="experience-desc">${job.desc}</div>
+        </li>
+      `).join('');
+      ul.querySelectorAll('.experience-item').forEach(el => {
+        el.addEventListener('mouseenter', () => {
+          listIndex = +el.dataset.index;
+          updateListSelection('experience-list', 'experience-item');
+        });
+        el.addEventListener('click', () => {
+          listIndex = +el.dataset.index;
+          updateListSelection('experience-list', 'experience-item');
+          openDetail(EXPERIENCE[listIndex]);
+        });
+      });
+    }
+
+    renderProjects();
+    renderExperience();
+
+    // ── Navigation ──
+    function showScreen(name) {
+      Object.values(screens).forEach(s => s.classList.remove('active'));
+      screens[name].classList.add('active');
+      currentScreen = name;
+      listIndex = 0;
+      if (name === 'projects')   updateListSelection('project-list', 'project-item');
+      if (name === 'experience') updateListSelection('experience-list', 'experience-item');
+    }
+
+    function updateMainSelection() {
+      mainMenuItems.forEach((el, i) => el.classList.toggle('selected', i === mainIndex));
+    }
+
+    function updateListSelection(listId, itemClass) {
+      document.querySelectorAll(`#${listId} .${itemClass}`).forEach((el, i) => {
+        el.classList.toggle('selected', i === listIndex);
+        if (i === listIndex) el.scrollIntoView({ block: 'nearest' });
+      });
+    }
+
+    function getListLength() {
+      if (currentScreen === 'projects')   return PROJECTS.length;
+      if (currentScreen === 'experience') return EXPERIENCE.length;
+      return 0;
+    }
+
+    function openDetail(item) {
+      document.getElementById('detail-title').textContent = item.name || item.title || item.company;
+      const body = document.getElementById('detail-body');
+      if (item.bullets) {
+        body.innerHTML = `
+          <p class="detail-meta">${item.role} · ${item.date} · ${item.location}</p>
+          <ul class="detail-bullets">${item.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
+        `;
+      } else {
+        body.textContent = item.detail;
+      }
+      const link = document.getElementById('detail-link');
+      link.href = item.url;
+      link.style.display = item.url && item.url !== '#' ? 'inline-block' : 'none';
+      overlay.classList.add('open');
+    }
+
+    function closeDetail() {
+      overlay.classList.remove('open');
+    }
+
+    // ── Keyboard ──
+    document.addEventListener('keydown', e => {
+      if (overlay.classList.contains('open')) {
+        if (e.key === 'Escape') { closeDetail(); e.preventDefault(); }
+        return;
+      }
+
+      if (currentScreen === 'main') {
+        if (e.key === 'ArrowDown') {
+          mainIndex = (mainIndex + 1) % mainMenuItems.length;
+          updateMainSelection();
+          e.preventDefault();
+        } else if (e.key === 'ArrowUp') {
+          mainIndex = (mainIndex - 1 + mainMenuItems.length) % mainMenuItems.length;
+          updateMainSelection();
+          e.preventDefault();
+        } else if (e.key === 'Enter') {
+          const target = mainMenuItems[mainIndex].dataset.screen;
+          showScreen(target);
+          e.preventDefault();
+        }
+      } else if (currentScreen === 'projects' || currentScreen === 'experience') {
+        const len = getListLength();
+        const listId = currentScreen === 'projects' ? 'project-list' : 'experience-list';
+        const itemClass = currentScreen === 'projects' ? 'project-item' : 'experience-item';
+        const data = currentScreen === 'projects' ? PROJECTS : EXPERIENCE;
+
+        if (e.key === 'ArrowDown') {
+          listIndex = (listIndex + 1) % len;
+          updateListSelection(listId, itemClass);
+          e.preventDefault();
+        } else if (e.key === 'ArrowUp') {
+          listIndex = (listIndex - 1 + len) % len;
+          updateListSelection(listId, itemClass);
+          e.preventDefault();
+        } else if (e.key === 'Enter') {
+          openDetail(data[listIndex]);
+          e.preventDefault();
+        } else if (e.key === 'Escape') {
+          showScreen('main');
+          e.preventDefault();
+        }
+      } else if (currentScreen === 'about' || currentScreen === 'blog' || currentScreen === 'resume') {
+        if (e.key === 'Escape') { showScreen('main'); e.preventDefault(); }
+      }
+    });
+
+    // ── Mouse: main menu ──
+    mainMenuItems.forEach((el, i) => {
+      el.addEventListener('mouseenter', () => { mainIndex = i; updateMainSelection(); });
+      el.addEventListener('click', () => showScreen(el.dataset.screen));
+    });
+
+    // ── Back buttons ──
+    document.querySelectorAll('[data-back]').forEach(btn => {
+      btn.addEventListener('click', () => showScreen('main'));
+    });
+
+    document.getElementById('detail-close').addEventListener('click', closeDetail);
+    overlay.addEventListener('click', e => { if (e.target === overlay) closeDetail(); });
+
+    // ── Starfield background ──
+    (function initStars() {
+      const canvas = document.getElementById('bg-canvas');
+      const ctx = canvas.getContext('2d');
+      let stars = [];
+      let w, h;
+
+      function resize() {
+        w = canvas.width  = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+        stars = Array.from({ length: 180 }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: Math.random() * 1.2 + 0.2,
+          a: Math.random(),
+          speed: Math.random() * 0.3 + 0.05,
+        }));
+      }
+
+      function draw() {
+        ctx.fillStyle = '#06060f';
+        ctx.fillRect(0, 0, w, h);
+
+        // subtle grid
+        ctx.strokeStyle = 'rgba(0, 240, 255, 0.03)';
+        ctx.lineWidth = 1;
+        const grid = 60;
+        for (let x = 0; x < w; x += grid) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+        for (let y = 0; y < h; y += grid) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+
+        stars.forEach(s => {
+          s.a += (Math.random() - 0.5) * 0.02;
+          s.a = Math.max(0.1, Math.min(1, s.a));
+          s.y -= s.speed;
+          if (s.y < 0) { s.y = h; s.x = Math.random() * w; }
+
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(0, 240, 255, ${s.a * 0.6})`;
+          ctx.fill();
+        });
+
+        requestAnimationFrame(draw);
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+      draw();
+    })();
+  </script>
+</body>
+</html>
